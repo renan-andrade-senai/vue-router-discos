@@ -30,10 +30,9 @@ defineProps({
                 R$ {{ album.preco }}
               </p>
 
-              <!-- ✏️ RouterLink adicionado ao vivo para demonstrar navegação com parâmetro -->
-              <RouterLink :to="`/album/${album.id}`" class="btn btn-dark w-100">
+              <a :to="`/album/${album.id}`" class="btn btn-dark w-100">
                 <i class="bi bi-eye me-2"></i>Ver detalhes
-              </RouterLink>
+              </a>
             </div>
           </div>
         </div>

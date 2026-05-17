@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import Navbar from './components/Navbar.vue';
+import HomeView from './views/HomeView.vue';
 
 </script>
 
 <template>
   <Navbar />
 
-  <!-- 🎭 PALCO DAS VIEWS -->
-  <!-- ✏️ RouterView adicionado ao vivo durante a aula -->
-  <RouterView />
+  
+  <HomeView />
 
  
 </template>

@@ -1,31 +1,21 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-
-import { useRoute, useRouter } from 'vue-router'
 import http from '@/http'
 import type Album from '@/interfaces/Album'
-
-
-const route = useRoute()
-
-
-const router = useRouter()
 
 const album = ref<Album | null>(null)
 
 async function carregaAlbum() {
-    
-    const id = route.params.id
+    // buscar da rota
+    const id = '1'
     const response = await http.get(`/albuns/${id}`)
     album.value = response.data
 }
 onMounted(carregaAlbum)
 
-
 function voltarParaCatalogo() {
-  router.push('/')
+    //navegação programatica home
 }
-
 </script>
 
 <template>
