@@ -1,27 +1,27 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-// ✏️ useRoute e useRouter são importados e explicados ao vivo!
+
 import { useRoute, useRouter } from 'vue-router'
 import http from '@/http'
 import type Album from '@/interfaces/Album'
 
-// ✏️ Explique ao vivo: useRoute() = ler dados da rota atual
+
 const route = useRoute()
 
-// ✏️ Explique ao vivo: useRouter() = navegar para outras rotas
+
 const router = useRouter()
 
 const album = ref<Album | null>(null)
 
 async function carregaAlbum() {
-    // ✏️ Mostre ao vivo: o :id da URL vira route.params.id!
+    
     const id = route.params.id
     const response = await http.get(`/albuns/${id}`)
     album.value = response.data
 }
 onMounted(carregaAlbum)
 
-// ✏️ Navegação programática — explique a diferença de RouterLink
+
 function voltarParaCatalogo() {
   router.push('/')
 }

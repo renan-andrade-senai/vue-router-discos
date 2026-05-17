@@ -15,7 +15,7 @@
         <ul class="navbar-nav gap-2">
 
           <li class="nav-item">
-            <!-- ✏️ RouterLink adicionado ao vivo durante a aula -->
+            
             <RouterLink to="/" class="nav-link">
               <i class="bi bi-house me-1"></i>Home
             </RouterLink>
