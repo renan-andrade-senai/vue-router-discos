@@ -54,7 +54,6 @@
 import type Usuario from '@/interfaces/Usuario'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { useStore } from '@/stores/store'
 
 const router = useRouter()
 
@@ -62,12 +61,10 @@ const usuario = ref({} as Usuario)
 const carregando = ref(false)
 const sucesso = ref(false)
 
-const store = useStore()
 
 async function fazerLogin() {
   carregando.value = true
 
-  store.login(usuario.value)
 
   sucesso.value = true
   carregando.value = false

@@ -4,7 +4,6 @@ import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import http from '@/http'
 import type Album from '@/interfaces/Album'
-import { useStore } from '@/stores/store'
 import Toast from '@/components/Toast.vue'
 import {Toast as ToastBs} from 'bootstrap';
 
@@ -12,7 +11,6 @@ import {Toast as ToastBs} from 'bootstrap';
 const route = useRoute()
 const router = useRouter()
 
-const store = useStore()
 
 const album = ref<Album | null>(null)
 
@@ -24,10 +22,8 @@ async function carregaAlbum() {
 onMounted(carregaAlbum)
 
 function adicionarAoCarrinho(){
-  store.adicionarCarrinho(album.value!)
   const toastEl = document.getElementById('liveToast')
   const toast = ToastBs.getOrCreateInstance(toastEl!)
-  console.log(toast)
   if (toast) {
     toast.show()
   }

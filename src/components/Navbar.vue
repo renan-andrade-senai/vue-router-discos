@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { useStore } from '@/stores/store';
 
-const store = useStore()
 </script>
 
 <template>
@@ -40,10 +38,7 @@ const store = useStore()
 
         </ul>
       </div>
-      <div class="text-white" v-show="store.getUsuario">
-        <i class="bi bi-person-circle"></i>
-        {{ store.getUsuario?.email }}
-      </div>
+      <!-- colocar usuario logado -->
     </div>
   </nav>
 </template>

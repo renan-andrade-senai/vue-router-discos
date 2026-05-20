@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { useStore } from '@/stores/store';
 
-const store = useStore()
 </script>
 
 <template>
@@ -10,7 +8,7 @@ const store = useStore()
       <i class="bi bi-cart3 text-warning me-2"></i>Meu Carrinho
     </h1>
 
-    <div v-if="store.quantidadeItens < 1" class="row justify-content-center">
+    <div v-if="true" class="row justify-content-center">
       <div class="col-12 col-lg-8 text-center py-5">
 
         <i class="bi bi-cart-x display-1 text-muted mb-4 d-block"></i>
@@ -28,10 +26,7 @@ const store = useStore()
     </div>
     <div v-else class="row justify-content-center">
         <ol class="list-group list-group-numbered mb-4">
-            <li v-for="album in store.carrinho" :key="album.id" class="list-group-item">
-                <img :src="album.imagem" class="rounded mx-2" style="height:3em;">
-                {{ album.titulo }}
-            </li>
+            
         </ol>
     </div>
   </div>
