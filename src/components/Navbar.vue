@@ -1,3 +1,9 @@
+<script setup lang="ts">
+import { useStore } from '@/stores/store';
+
+const store = useStore()
+</script>
+
 <template>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
     <div class="container">
@@ -15,14 +21,28 @@
         <ul class="navbar-nav gap-2">
 
           <li class="nav-item">
-            
             <RouterLink to="/" class="nav-link">
               <i class="bi bi-house me-1"></i>Home
             </RouterLink>
           </li>
 
+          <li class="nav-item">
+            <RouterLink to="/carrinho" class="nav-link">
+              <i class="bi bi-cart me-1"></i>Carrinho
+            </RouterLink>
+          </li>
+
+          <li class="nav-item">
+            <RouterLink to="/login" class="nav-link">
+              <i class="bi bi-person-circle me-1"></i>Login
+            </RouterLink>
+          </li>
 
         </ul>
+      </div>
+      <div class="text-white" v-show="store.getUsuario">
+        <i class="bi bi-person-circle"></i>
+        {{ store.getUsuario?.email }}
       </div>
     </div>
   </nav>

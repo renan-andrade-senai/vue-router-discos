@@ -4,23 +4,34 @@ import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import http from '@/http'
 import type Album from '@/interfaces/Album'
+import { useStore } from '@/stores/store'
+import Toast from '@/components/Toast.vue'
+import {Toast as ToastBs} from 'bootstrap';
 
 
 const route = useRoute()
-
-
 const router = useRouter()
+
+const store = useStore()
 
 const album = ref<Album | null>(null)
 
 async function carregaAlbum() {
-    
     const id = route.params.id
     const response = await http.get(`/albuns/${id}`)
     album.value = response.data
 }
 onMounted(carregaAlbum)
 
+function adicionarAoCarrinho(){
+  store.adicionarCarrinho(album.value!)
+  const toastEl = document.getElementById('liveToast')
+  const toast = ToastBs.getOrCreateInstance(toastEl!)
+  console.log(toast)
+  if (toast) {
+    toast.show()
+  }
+}
 
 function voltarParaCatalogo() {
   router.push('/')
@@ -93,7 +104,7 @@ function voltarParaCatalogo() {
 
           <!-- AÇÕES -->
           <div class="d-flex gap-3 flex-wrap">
-            <button class="btn btn-warning btn-lg fw-bold px-4">
+            <button @click="adicionarAoCarrinho" class="btn btn-warning btn-lg fw-bold px-4">
               <i class="bi bi-cart-plus me-2"></i>Adicionar ao carrinho
             </button>
             <button class="btn btn-outline-dark btn-lg" @click="voltarParaCatalogo">
@@ -104,6 +115,7 @@ function voltarParaCatalogo() {
         </div>
       </div>
     </div>
+    <Toast id="liveToast" mensagem="Album adicionado com sucesso"/>
   </div>
 </template>
 
